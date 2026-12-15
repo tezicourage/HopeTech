@@ -1,0 +1,782 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HopeTech | Electronics Sales & Repairs</title>
+
+    <meta name="description"
+          content="HopeTech offers quality electronics, gadgets and reliable electronic repair services in Douala, Cameroon.">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVIGATION BAR ================= -->
+
+    <header class="site-header">
+
+        <nav class="navbar">
+
+            <a href="{{ url_for('home') }}" class="logo">
+                Hope<span>Tech.</span>
+            </a>
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+            </ul>
+
+            <a href="https://wa.me/237652352417"
+               class="nav-button"
+               target="_blank"
+               rel="noopener">
+                WhatsApp Us <span>↗</span>
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-container">
+
+            <!-- LEFT SIDE: VIDEO -->
+
+
+<section class="hero">
+
+    <video autoplay muted loop playsinline class="hero-video">
+        <source src="{{ url_for('static', filename='videos/hero-video.mp4') }}" type="video/mp4">
+    </video>
+
+    <div class="hero-overlay"></div>
+
+
+
+</section>
+
+
+            <!-- RIGHT SIDE: WELCOME MESSAGE -->
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    WELCOME TO HOPETECH
+                </span>
+
+                <h1>
+                    Technology <span>Made Simple.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover quality electronic products, modern gadgets
+                    and dependable repair services. We bring technology
+                    closer to you with quality and affordability.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#products" class="primary-btn">
+                        Explore Products →
+                    </a>
+
+                    <a href="{{ url_for('contact') }}" class="outline-btn">
+                        Contact Us
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+
+                    <span>✓ Quality Electronics</span>
+                    <span>✓ Reliable Repairs</span>
+                    <span>✓ Customer Satisfaction</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT SECTION ================= -->
+
+    <section id="about" class="about section-padding">
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=900&q=80"
+                alt="Modern electronic equipment and gadgets">
+
+        </div>
+
+        <div class="about-content">
+
+            <span class="section-tag">ABOUT OUR COMPANY</span>
+
+            <h2>
+                Bringing Quality
+                <span>Technology</span> Closer to You
+            </h2>
+
+            <p>
+                HopeTech is an electronics sales and repair company
+                committed to providing quality electronic products
+                and dependable repair services.
+            </p>
+
+            <p>
+                We sell mobile phones, chargers, light bulbs, speakers,
+                computers and other electronic accessories. We also repair
+                electronic gadgets, helping our customers keep their
+                devices working properly.
+            </p>
+
+            <a href="{{ url_for('contact') }}" class="text-link">
+                Learn More About Us →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= PRODUCTS SECTION ================= -->
+
+    <section id="products" class="products section-padding">
+
+        <div class="section-heading">
+
+            <span class="section-tag">EXPLORE OUR COLLECTION</span>
+
+            <h2>Our <span>Products</span></h2>
+
+            <p>
+                Discover a wide range of modern electronics,
+                computer equipment and accessories at HopeTech.
+            </p>
+
+        </div>
+
+        <div class="product-container">
+
+
+            <!-- PRODUCT 1 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80"
+                         alt="Mobile phone">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">MOBILE DEVICES</span>
+                    <h3>Mobile Phones</h3>
+                    <p>Smartphones for communication, entertainment and productivity.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20mobile%20phones"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+                         alt="Laptop computer">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">COMPUTERS</span>
+                    <h3>Laptops</h3>
+                    <p>Modern laptops for students, offices and businesses.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20laptops"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=800&q=80"
+                         alt="Desktop computer">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">COMPUTERS</span>
+                    <h3>Desktop Computers</h3>
+                    <p>Reliable desktop systems for home and office use.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20desktop%20computers"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
+                         alt="Phone charger">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">ACCESSORIES</span>
+                    <h3>Chargers</h3>
+                    <p>Reliable charging accessories for your electronic devices.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20chargers"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 5 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=800&q=80"
+                         alt="Computer keyboard">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">COMPUTER ACCESSORIES</span>
+                    <h3>Keyboards</h3>
+                    <p>Comfortable and stylish keyboards for everyday computer use.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20keyboards"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 6 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80"
+                         alt="Computer mouse">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">COMPUTER ACCESSORIES</span>
+                    <h3>Computer Mouse</h3>
+                    <p>Quality wired and wireless mice for easy navigation.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20computer%20mice"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 7 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=800&q=80"
+                         alt="Electronic speaker">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">AUDIO DEVICES</span>
+                    <h3>Speakers</h3>
+                    <p>Enjoy clear and quality sound with electronic speakers.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20speakers"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 8 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+                         alt="Headphones">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">AUDIO DEVICES</span>
+                    <h3>Headphones</h3>
+                    <p>Comfortable headphones for music, calls and entertainment.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20headphones"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 9 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=800&q=80"
+                         alt="Television">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">HOME ELECTRONICS</span>
+                    <h3>Televisions</h3>
+                    <p>Modern televisions for home entertainment and relaxation.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20televisions"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 10 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eaa6?auto=format&fit=crop&w=800&q=80"
+                         alt="Computer printer">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">OFFICE EQUIPMENT</span>
+                    <h3>Printers</h3>
+                    <p>Printing equipment for offices, schools and businesses.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20printers"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 11 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80"
+                         alt="Power bank">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">ACCESSORIES</span>
+                    <h3>Power Banks</h3>
+                    <p>Portable charging solutions to keep your devices powered.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20power%20banks"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 12 -->
+
+            <div class="product-card">
+
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80"
+                         alt="Modern light bulbs">
+                </div>
+
+                <div class="product-info">
+                    <span class="product-category">LIGHTING</span>
+                    <h3>Light Bulbs</h3>
+                    <p>Lighting solutions for homes, offices and businesses.</p>
+
+                    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20am%20interested%20in%20light%20bulbs"
+                       target="_blank" rel="noopener" class="product-link">
+                        Enquire Now →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SERVICES SECTION ================= -->
+
+    <section id="services" class="services section-padding">
+
+        <div class="section-heading">
+
+            <span class="section-tag">WHAT WE DO</span>
+
+            <h2>Our Repair <span>Services</span></h2>
+
+            <p>
+                Professional assistance to keep your electronic gadgets working.
+            </p>
+
+        </div>
+
+        <div class="service-container">
+
+            <div class="service-box">
+                <div class="service-icon">📱</div>
+                <h3>Phone Repairs</h3>
+                <p>
+                    We repair faulty mobile phones and help restore their functionality.
+                </p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">🔧</div>
+                <h3>Electronic Repairs</h3>
+                <p>
+                    We provide repair services for different types of electronic gadgets.
+                </p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">⚙️</div>
+                <h3>Maintenance</h3>
+                <p>
+                    We provide electronic troubleshooting and maintenance services.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= WHY CHOOSE US ================= -->
+
+    <section class="why-us section-padding">
+
+        <div class="section-heading">
+
+            <span class="section-tag">THE HOPETECH ADVANTAGE</span>
+
+            <h2>Why Choose <span>HopeTech?</span></h2>
+
+            <p>Your satisfaction is at the heart of everything we do.</p>
+
+        </div>
+
+        <div class="why-container">
+
+            <div class="why-card">
+                <div class="why-icon">🏆</div>
+                <h3>Quality Products</h3>
+                <p>
+                    We provide quality and reliable electronic products to meet your everyday needs.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🔧</div>
+                <h3>Reliable Repairs</h3>
+                <p>
+                    Our repair services help restore your electronic gadgets and keep them working.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">💜</div>
+                <h3>Customer Care</h3>
+                <p>
+                    We value every customer and provide friendly and dependable support.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CALL TO ACTION ================= -->
+
+    <section class="cta">
+
+        <div class="cta-content">
+
+            <span class="cta-label">YOUR TECHNOLOGY PARTNER</span>
+
+            <h2>
+                Looking for Quality
+                <span>Electronics?</span>
+            </h2>
+
+            <p>
+                From modern gadgets to dependable repair services,
+                HopeTech is here to meet your technology needs.
+                Get in touch with us today!
+            </p>
+
+            <div class="cta-buttons">
+
+                <a href="{{ url_for('contact') }}" class="cta-btn">
+                    Contact Us Today →
+                </a>
+
+                <a href="https://wa.me/237652352417"
+                   class="cta-whatsapp"
+                   target="_blank"
+                   rel="noopener">
+                    Chat on WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <a href="{{ url_for('home') }}" class="footer-logo">
+                    Hope<span>Tech.</span>
+                </a>
+
+                <p>
+                    Your trusted destination for quality electronics
+                    and reliable repair services.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#products">Products</a>
+                <a href="#services">Services</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+
+            </div>
+
+            <div class="footer-contact">
+
+                <h3>Contact Us</h3>
+
+                <p>📍 Douala, Cameroon</p>
+                <p>📱 +237 652 352 417</p>
+
+                <a href="https://wa.me/237652352417"
+                   target="_blank"
+                   rel="noopener">
+                    Chat with us on WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>&copy; 2026 HopeTech. All Rights Reserved.</p>
+            <p>Quality Electronics. Reliable Repairs.</p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= FLOATING WHATSAPP ================= -->
+
+    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20would%20like%20to%20make%20an%20enquiry"
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener"
+       aria-label="Chat with HopeTech on WhatsApp">
+        <span>WhatsApp</span>
+    </a>
+
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <button id="backToTop"
+            class="back-to-top"
+            aria-label="Back to top">
+        ↑
+    </button>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        // MOBILE NAVIGATION
+
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            navLinks.classList.toggle("show");
+
+            const isOpen = navLinks.classList.contains("show");
+
+            menuToggle.classList.toggle("open", isOpen);
+
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+
+        // CLOSE MENU AFTER CLICKING A LINK
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", function () {
+
+                navLinks.classList.remove("show");
+
+                menuToggle.classList.remove("open");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // BACK TO TOP
+
+        const backToTop = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function () {
+
+            if (window.scrollY > 400) {
+
+                backToTop.classList.add("show");
+
+            } else {
+
+                backToTop.classList.remove("show");
+
+            }
+
+        });
+
+        backToTop.addEventListener("click", function () {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        });
+
+
+        // REVEAL SECTIONS WHEN SCROLLING
+
+        if ("IntersectionObserver" in window) {
+
+            const observer = new IntersectionObserver((entries) => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+            document.querySelectorAll(
+                ".about-content, .about-image, .product-card, .service-box, .why-card"
+            ).forEach(element => {
+
+                element.classList.add("reveal");
+
+                observer.observe(element);
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>

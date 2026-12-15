@@ -1,0 +1,412 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | HopeTech</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="contact-page">
+
+    <!-- NAVIGATION -->
+    <header class="site-header">
+        <nav class="navbar">
+
+            <a href="{{ url_for('home') }}" class="logo">
+                Hope<span>Tech</span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li>
+                    <a href="{{ url_for('contact') }}" class="active">
+                        Contact
+                    </a>
+                </li>
+            </ul>
+
+            <a href="https://wa.me/237652352417"
+               target="_blank" rel="noopener noreferrer"
+               class="nav-button">
+                WhatsApp <span>↗</span>
+            </a>
+
+        </nav>
+    </header>
+
+
+    <!-- CONTACT HERO -->
+    <section class="contact-hero">
+
+        <div class="hero-glow"></div>
+
+        <span class="hero-tag">
+            <span class="live-dot"></span>
+            WE ARE HERE TO HELP
+        </span>
+
+        <h1>
+            Let's Talk <span>Technology.</span>
+        </h1>
+
+        <p>
+            Have a question, need a repair or searching for your
+            next gadget? Get in touch with HopeTech.
+            We're always happy to hear from you.
+        </p>
+
+        <a href="#contact-area" class="hero-contact-btn">
+            Contact Our Team <span>↓</span>
+        </a>
+
+    </section>
+
+
+    <!-- CONTACT AREA -->
+    <section class="contact-section" id="contact-area">
+
+        <div class="contact-heading">
+            <span class="section-label">GET IN TOUCH</span>
+            <h2>Connect With <span>HopeTech</span></h2>
+            <p>Choose your preferred way to reach us.</p>
+        </div>
+
+
+        <div class="contact-container">
+
+            <!-- LEFT: GLASS CONTACT INFORMATION -->
+            <div class="contact-info glass-card">
+
+                <div class="info-heading">
+                    <span class="info-icon">✦</span>
+                    <div>
+                        <h3>Contact Information</h3>
+                        <p>We are ready to assist you.</p>
+                    </div>
+                </div>
+
+
+                <div class="info-box">
+                    <div class="info-symbol">📍</div>
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>Douala, Littoral Region, Cameroon</p>
+                    </div>
+                </div>
+
+
+                <div class="info-box">
+                    <div class="info-symbol">📞</div>
+                    <div>
+                        <h4>WhatsApp / Phone</h4>
+                        <p>+237 652 352 417</p>
+                        <a href="https://wa.me/237652352417"
+                           target="_blank" rel="noopener noreferrer"
+                           class="info-link">
+                            Start a conversation ↗
+                        </a>
+                    </div>
+                </div>
+
+
+                <div class="info-box">
+                    <div class="info-symbol">✉</div>
+                    <div>
+                        <h4>Email Address</h4>
+                        <p>tezikitty4@gmail.com</p>
+                        <a href="mailto:tezikitty4@gmail.com"
+                           class="info-link">
+                            Send an email ↗
+                        </a>
+                    </div>
+                </div>
+
+
+                <div class="info-box">
+                    <div class="info-symbol">💻</div>
+                    <div>
+                        <h4>Our Services</h4>
+                        <p>Electronics Sales & Repairs</p>
+                    </div>
+                </div>
+
+
+                <div class="info-box">
+                    <div class="info-symbol">🕒</div>
+                    <div>
+                        <h4>Working Hours</h4>
+                        <p>Contact us to confirm availability.</p>
+                    </div>
+                </div>
+
+
+                <div class="contact-note">
+                    <span>✦</span>
+                    <p>
+                        At HopeTech, your satisfaction and
+                        technology needs matter to us.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT: GLASS CONTACT FORM -->
+            <div class="contact-form glass-card">
+
+                <div class="form-heading">
+                    <span class="section-label">SEND US A MESSAGE</span>
+                    <h3>How Can We <span>Help You?</span></h3>
+                    <p>Fill in the details below and we'll be happy to assist.</p>
+                </div>
+
+
+                <!-- FLASK FLASH MESSAGES -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="form-alert {{ category }}" role="alert">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+
+                <form action="{{ url_for('contact') }}"
+                      method="POST"
+                      id="contactForm">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text"
+                                   id="name"
+                                   name="name"
+                                   placeholder="Your full name"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email"
+                                   id="email"
+                                   name="email"
+                                   placeholder="Your email address"
+                                   maxlength="254"
+                                   required>
+                        </div>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel"
+                               id="phone"
+                               name="phone"
+                               placeholder="+237 ..."
+                               maxlength="30"
+                               required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text"
+                               id="subject"
+                               name="subject"
+                               placeholder="What is your enquiry about?"
+                               maxlength="150"
+                               required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message"
+                                  name="message"
+                                  rows="5"
+                                  maxlength="5000"
+                                  placeholder="Tell us how we can help you..."
+                                  required></textarea>
+                    </div>
+
+
+                    <button type="submit" class="btn send-btn">
+                        Send Message <span>➤</span>
+                    </button>
+
+                    <button type="button"
+                            class="whatsapp-submit"
+                            id="whatsappSubmit">
+                        <span>☘</span> Send Through WhatsApp
+                    </button>
+
+                    <p class="form-security">
+                        🔒 Your information is used to respond to your enquiry.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOCATION SECTION -->
+    <section class="location">
+
+        <div class="location-heading">
+            <span class="section-label">OUR LOCATION</span>
+            <h2>Find Us in <span>Douala</span></h2>
+            <p>HopeTech, bringing technology closer to you.</p>
+        </div>
+
+        <div class="map-placeholder glass-card">
+            <iframe
+                src="https://maps.google.com/maps?q=Douala%2C%20Cameroon&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                title="Map showing Douala, Cameroon"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <a href="{{ url_for('home') }}" class="footer-logo">
+                    Hope<span>Tech</span>
+                </a>
+
+                <p>
+                    Your trusted destination for quality electronics,
+                    reliable repairs and technology solutions.
+                </p>
+            </div>
+
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('contact') }}">Contact Us</a>
+            </div>
+
+
+            <div class="footer-contact">
+                <h3>Contact Information</h3>
+                <p>Douala, Cameroon</p>
+
+                <p>
+                    WhatsApp:
+                    <a href="https://wa.me/237652352417"
+                       target="_blank" rel="noopener noreferrer">
+                        +237 652 352 417
+                    </a>
+                </p>
+
+                <a href="mailto:tezikitty4@gmail.com">
+                    tezikitty4@gmail.com
+                </a>
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <p>© 2026 HopeTech. All Rights Reserved.</p>
+            <p>Quality Electronics. Reliable Repairs.</p>
+        </div>
+
+    </footer>
+
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/237652352417?text=Hello%20HopeTech%2C%20I%20would%20like%20to%20make%20an%20enquiry"
+       class="whatsapp-float"
+       target="_blank"
+       rel="noopener noreferrer"
+       title="Chat with HopeTech on WhatsApp">
+        <span>☘</span>
+        WhatsApp
+    </a>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // MOBILE NAVIGATION
+        const menuToggle = document.getElementById("menuToggle");
+        const navLinks = document.getElementById("navLinks");
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = navLinks.classList.toggle("show");
+
+            menuToggle.classList.toggle("open", isOpen);
+            menuToggle.setAttribute("aria-expanded", isOpen);
+
+        });
+
+
+        // WHATSAPP FORM SUBMISSION
+        const whatsappButton =
+            document.getElementById("whatsappSubmit");
+
+        whatsappButton.addEventListener("click", function () {
+
+            const form = document.getElementById("contactForm");
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const subject = document.getElementById("subject").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            const whatsappMessage =
+                "Hello HopeTech!\n\n" +
+                "I would like to make an enquiry.\n\n" +
+                "Name: " + name + "\n" +
+                "Email: " + email + "\n" +
+                "Phone: " + phone + "\n" +
+                "Subject: " + subject + "\n" +
+                "Message: " + message;
+
+            const whatsappURL =
+                "https://wa.me/237652352417?text=" +
+                encodeURIComponent(whatsappMessage);
+
+            window.open(whatsappURL, "_blank");
+
+        });
+
+    </script>
+
+</body>
+</html>
