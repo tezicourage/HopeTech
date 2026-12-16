@@ -5,12 +5,10 @@ import smtplib
 from flask import Flask, render_template, request, flash, redirect, url_for
 from email.message import EmailMessage
 
-
 app = Flask(__name__)
 
-# Flask session security key
-app.secret_key = os.environ.get("FLASK_SECRET_KEY", "change-this-development-key")
-
+# Flask security key
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "development-key-change-this")
 
 # HopeTech email configuration
 BUSINESS_EMAIL = "tezikitty4@gmail.com"
@@ -31,19 +29,16 @@ def contact():
 
     if request.method == 'POST':
 
-        # Get information from the contact form
         name = request.form.get('name', '').strip()
         email = request.form.get('email', '').strip()
         phone = request.form.get('phone', '').strip()
         subject = request.form.get('subject', '').strip()
         message = request.form.get('message', '').strip()
 
-        # Check that all fields are completed
         if not all([name, email, phone, subject, message]):
             flash('Please complete all the required fields.', 'error')
             return redirect(url_for('contact'))
 
-        # Check email configuration
         if not SMTP_EMAIL or not SMTP_PASSWORD:
             flash(
                 'Email service is not configured. Please contact us through WhatsApp.',
@@ -52,11 +47,11 @@ def contact():
             return redirect(url_for('contact'))
 
         try:
-            # Create the email
             email_message = EmailMessage()
 
             email_message['Subject'] = (
-                'HopeTech Enquiry: ' + subject.replace('\r', '').replace('\n', '')
+                'HopeTech Enquiry: ' +
+                subject.replace('\r', '').replace('\n', '')
             )
 
             email_message['From'] = SMTP_EMAIL
@@ -84,11 +79,8 @@ MESSAGE
 HopeTech Website Contact Form
 """)
 
-            # Connect to Gmail and send the email
-            with smtplib.SMTP_SSL('smtp.gmail.com', 465) as server:
-
+            with smtplib.SMTP_SSL('smtp.gmail.com', 465, timeout=20) as server:
                 server.login(SMTP_EMAIL, SMTP_PASSWORD)
-
                 server.send_message(email_message)
 
             flash(
@@ -107,6 +99,6 @@ HopeTech Website Contact Form
     return render_template('contact.html')
 
 
-# RUN THE APPLICATION
+# Vercel uses this Flask application
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run()
